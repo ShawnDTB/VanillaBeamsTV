@@ -220,7 +220,7 @@ function RoleCard({ role }) {
   const Icon = role.icon;
 
   return (
-    <div className="glass-card perk-tier-card vg-role-card">
+    <div className="guide-block perk-tier-card vg-role-card">
       <div className="perk-tier-top">
         <div className="perk-tier-icon">
           <Icon size={20} />
@@ -254,7 +254,7 @@ export default function PlayerGuidePage() {
       <div className="page-content">
         <section className="perks-page">
           <section className="perks-hero-section">
-            <div className="glass-card perks-hero-card">
+            <div className="guide-block perks-hero-card">
               <div className="section-label">Player Guide</div>
               <h1>VanillaBeamsTV Player Guide</h1>
               <p>
@@ -285,7 +285,7 @@ export default function PlayerGuidePage() {
           </section>
 
           <section className="perks-linking-section">
-            <div className="glass-card info-card">
+            <div className="guide-block info-card">
               <div className="section-label">Quick Start</div>
               <h2>What to do first</h2>
 
@@ -322,7 +322,7 @@ export default function PlayerGuidePage() {
           </section>
 
           <section className="perks-linking-section">
-            <div className="glass-card info-card vg-claim-guide-card">
+            <div className="guide-block info-card vg-claim-guide-card">
               <div className="section-label">Claiming Land</div>
               <h2>Protect your builds</h2>
 
@@ -416,7 +416,7 @@ export default function PlayerGuidePage() {
           </section>
 
           <section className="perks-linking-section">
-            <div className="glass-card info-card">
+            <div className="guide-block info-card">
               <div className="section-label">Important</div>
               <h2>What ranks do not give</h2>
 

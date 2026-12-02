@@ -1,6 +1,10 @@
 # VanillaBeamsTV redesign prompt
 
-Build VanillaBeamsTV around two things a visitor can do immediately: watch Vanilla on Twitch or pick a moment to enjoy between streams. Borrow Crunchy’s short navigation, clear reading order, and use of creator artwork. Give Vanilla her own visual identity with her illustrated portrait, pink emotes, and captions. Feature the 4 a.m. solo-queue moment once with both watch links. Give Instagram photos, Reels, TikToks, and longer YouTube uploads room to breathe. Keep Discord and the Minecraft guide, perks, and world map easy to reach on a phone.
+Build VanillaBeamsTV around two things a visitor can do immediately: watch Vanilla on Twitch or pick a moment to enjoy between streams. Borrow Crunchy’s short navigation, clear reading order, and use of creator artwork. Give Vanilla her own visual identity with her event emotes and captions. Feature the 4 a.m. solo-queue moment once with both watch links. Give Instagram photos, Reels, TikToks, and longer YouTube uploads room to breathe. Keep Discord and the Minecraft guide, perks, and world map easy to reach on a phone.
+
+## Visual direction
+
+Use Vanilla's blindfolded soft-serve cone as the homepage illustration, with its purple blindfold echoed in a flat ink stripe. Her sleepy Rudolph butterfly belongs beside the Discord invitation. Keep either emote recognizable at chat size. Use lavender, vanilla cream, berry ink and small touches of pink. Give posts and server instructions space and clear type. Use solid surfaces and rules throughout the site.
 
 ## Updating the picks
 

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Camera, Cat, Heart, MessageCircle, MoonStar, Play, Radio, Route, Sparkles, Tv, X, Zap } from "lucide-react";
+import { Camera, Heart, MessageCircle, MoonStar, Play, Radio, Route, Sparkles, Tv, X, Zap } from "lucide-react";
 import { discord, moments, profiles, twitch } from "../creatorContent";
 import { useStreamStatus } from "../useStreamStatus";
 import "./Home.css";
@@ -112,11 +112,13 @@ export default function HomePage() {
           {status === "live" ? <a className="action outline" href="#watch">Browse clips</a> : status === "offline" ? <a className="action outline" href={twitch + "/videos"}><Tv size={17}/>Twitch replays</a> : <StreamButton live={false}/>}
         </div>
       </div>
-      <figure className="broadcast">
-        <div className="broadcast-screen"><div className="orbit" aria-hidden="true"/><span className="sky-star star-one" aria-hidden="true">✦</span><span className="sky-star star-two" aria-hidden="true">✧</span>
-          <img className="hero-portrait" src="/branding/vanilla-portrait.webp" alt="Vanilla in sunglasses and a headset, illustrated in hot pink" width="680" height="680" fetchPriority="high"/>
+      <figure className="mascot-print">
+        <div className="cone-art">
+          <span className="ink-swipe" aria-hidden="true"/>
+          <span className="print-spark" aria-hidden="true">✦</span>
+          <img src="/branding/blindfold-cone.webp" alt="Vanilla’s smiling soft-serve cone wearing a purple blindfold" width="388" height="540" fetchPriority="high"/>
         </div>
-        <figcaption><span><Radio size={16}/> VanillaBeamsTV</span><a href={twitch} aria-live="polite">{status === "live" ? "Live on Twitch" : status === "offline" ? "Offline · Twitch" : "Twitch channel"}</a></figcaption>
+        <figcaption><Radio size={16} aria-hidden="true"/><a href={twitch} aria-live="polite">{status === "live" ? "Live on Twitch" : status === "offline" ? "Offline · Twitch" : "Twitch channel"}</a></figcaption>
       </figure>
     </div></section>
     <WatchShelf showMoment={showMoment}/>
@@ -128,7 +130,7 @@ export default function HomePage() {
       </>}
     </dialog>
     <section className="community" id="community" aria-labelledby="community-title"><div className="creator-wrap community-grid">
-      <div className="community-intro"><Cat size={32} aria-hidden="true"/><h2 id="community-title">After stream<span>.</span></h2><p>Hang out in Discord between streams. Back in Twitch chat, Kiki’s Mana is our channel points currency.</p><a className="action solid" href={discord}><MessageCircle size={17}/>Join the Discord</a></div>
+      <div className="community-intro"><div className="community-signature"><img src="/branding/rudolph-butterfly.webp" width="80" height="74" loading="lazy" alt="Vanilla’s sleepy Rudolph butterfly event emote"/><h2 id="community-title">After stream<span>.</span></h2></div><p>Hang out in Discord between streams. Back in Twitch chat, Kiki’s Mana is our channel points currency.</p><a className="action solid" href={discord}><MessageCircle size={17}/>Join the Discord</a></div>
       <div className="smp"><h3>Play on the Minecraft SMP</h3><p>Java &amp; Bedrock crossplay</p><code>play.vanillabeams.tv</code><p>Bedrock port 19132</p>
         <div className="smp-links"><Link to="/player-guide">Player guide</Link><Link to="/perks">Rank perks</Link><a href="https://vanillabeams.tv/map">World map</a></div>
       </div>

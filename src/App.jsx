@@ -12,7 +12,7 @@ function SiteHeader() {
     <header className="creator-header">
       <div className="mast-inner">
         <Link className="mast-brand" to="/" aria-label="VanillaBeamsTV home">
-          <img src="/branding/Ice Cream VB.png" width="36" height="36" alt="" />
+          <img src="/branding/cone-icon.png" width="36" height="36" alt="" />
           VanillaBeams<span>TV</span>
         </Link>
         <nav aria-label="Main navigation">

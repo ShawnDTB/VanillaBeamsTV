@@ -179,7 +179,7 @@ export default function PerksPage() {
       <div className="page-content">
         <section className="perks-page">
           <section className="perks-hero-section">
-            <div className="glass-card perks-hero-card">
+            <div className="guide-block perks-hero-card">
               <div className="section-label">VanillaBeamsTV SMP</div>
               <h1>Ranks & Perks</h1>
               <p>
@@ -218,7 +218,7 @@ export default function PerksPage() {
                 const Icon = tier.icon;
 
                 return (
-                  <div key={tier.name} className="glass-card perk-tier-card">
+                  <div key={tier.name} className="guide-block perk-tier-card">
                     <div className="perk-tier-top">
                       <div className="perk-tier-icon">
                         <Icon size={20} />
@@ -255,7 +255,7 @@ export default function PerksPage() {
 
           <section className="perks-linking-section">
             <div className="perks-linking-grid">
-              <div className="glass-card info-card">
+              <div className="guide-block info-card">
                 <div className="section-label">How Linking Works</div>
                 <h2>Connect everything once</h2>
 
@@ -271,7 +271,7 @@ export default function PerksPage() {
                 </div>
               </div>
 
-              <div className="glass-card info-card">
+              <div className="guide-block info-card">
                 <div className="section-label">Why These Perks Work</div>
 
                 <div className="perks-benefit-stack">
@@ -297,7 +297,7 @@ export default function PerksPage() {
           </section>
 
           <section className="perks-tiers-section">
-            <div className="glass-card info-card">
+            <div className="guide-block info-card">
               <div className="perks-rank-table-wrap">
                 <table className="perks-rank-table">
                   <thead>
@@ -334,7 +334,7 @@ export default function PerksPage() {
 
           <section className="perks-linking-section">
             <div className="perks-linking-grid">
-              <div className="glass-card info-card">
+              <div className="guide-block info-card">
                 <div className="section-label">Fair Play Promise</div>
                 <h2>No pay-to-win power</h2>
 
@@ -354,7 +354,7 @@ export default function PerksPage() {
                 </div>
               </div>
 
-              <div className="glass-card info-card">
+              <div className="guide-block info-card">
                 <div className="section-label">Community Identity</div>
                 <h2>Multi-platform Rewards</h2>
 
@@ -386,7 +386,7 @@ export default function PerksPage() {
           </section>
 
           <section className="perks-cta-section">
-            <div className="glass-card perks-cta-card">
+            <div className="guide-block perks-cta-card">
               <div className="section-label">Get Started</div>
               <h2>Subscribe, join Discord, and link up</h2>
 
