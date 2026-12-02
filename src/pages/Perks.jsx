@@ -298,8 +298,8 @@ export default function PerksPage() {
 
           <section className="perks-tiers-section">
             <div className="guide-block info-card">
-              <div className="perks-rank-table-wrap">
-                <table className="perks-rank-table">
+              <div className="perks-rank-table-wrap" role="region" aria-label="Compare Minecraft ranks" tabIndex={0}>
+                <table className="perks-rank-table" aria-label="Minecraft rank perks">
                   <thead>
                     <tr>
                       {[

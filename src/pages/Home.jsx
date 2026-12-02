@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Camera, Heart, MessageCircle, MoonStar, Play, Radio, Route, Sparkles, Tv, X, Zap } from "lucide-react";
 import { discord, moments, profiles, twitch } from "../creatorContent";
@@ -8,25 +8,38 @@ import "./Home.css";
 const featured = moments.find((item) => item.featured);
 const platforms = ["All", ...Object.keys(profiles)];
 
-function StreamButton({ live }) {
-  const dialog = useRef(null);
-  const [open, setOpen] = useState(false);
-  function watch(event) {
-    // Phones and modified clicks go directly to Twitch. Its embedded player needs 400 × 300.
-    if (!window.matchMedia("(min-width: 540px) and (min-height: 430px)").matches ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    dialog.current.showModal();
-    setOpen(true);
-  }
-  return <>
-    <a className={live ? "action solid" : "action outline"} href={twitch} onClick={watch}><Tv size={18}/>{live ? "Watch live" : "Watch on Twitch"}</a>
-    <dialog ref={dialog} className="stream-dialog" aria-labelledby="stream-name" onClose={() => setOpen(false)}>
-      <div className="stream-dialog-head"><h2 id="stream-name">Vanilla on Twitch</h2><button aria-label="Close player" onClick={() => dialog.current.close()}><X/></button></div>
-      {open && <iframe title="VanillaBeamsTV Twitch player" src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=true&muted=true`} allow="autoplay; fullscreen" allowFullScreen/>}
-      <a href={twitch}>Open on Twitch</a>
-    </dialog>
-  </>;
+function HeroMedia({ status }) {
+  const media = useRef(null);
+  const [fits, setFits] = useState(false);
+  const [requested, setRequested] = useState(false);
+  useEffect(() => {
+    const container = media.current;
+    const measure = () => setFits(container.getBoundingClientRect().width >= 400);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+  const showPlayer = fits && (status === "live" || (status === "unknown" && requested));
+  return (
+    <figure className="hero-media" data-status={status} ref={media}>
+      {showPlayer ? (
+        <iframe className="hero-stream" title="VanillaBeamsTV live Twitch player"
+          src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=false&muted=true`}
+          allowFullScreen />
+      ) : (
+        <img className="channel-portrait" src="/branding/vanilla-portrait.webp"
+          alt="VanillaBeamsTV channel illustration with sunglasses, a headset, and pink lettering"
+          width="680" height="680" fetchPriority="high" />
+      )}
+      <figcaption>
+        <Radio size={16} aria-hidden="true"/>
+        <a href={twitch} aria-live="polite">{status === "live" ? "Live on Twitch" : status === "offline" ? "Offline · Twitch" : "Twitch channel"}</a>
+        {fits && status === "unknown" && !requested &&
+          <button type="button" onClick={() => setRequested(true)}>Load stream player</button>}
+      </figcaption>
+    </figure>
+  );
 }
 
 function Cover({ item }) {
@@ -99,8 +112,11 @@ export default function HomePage() {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.current?.showModal) return;
     event.preventDefault();
     setSelection({ item, platform });
-    viewer.current.showModal();
+
   }
+  useEffect(() => {
+    if (selection && !viewer.current.open) viewer.current.showModal();
+  }, [selection]);
   const featurePlatform = featured.links[origin] ? origin : Object.keys(featured.links)[0];
   return <main className="creator-home">
     <section className="welcome" aria-labelledby="welcome-title"><div className="creator-wrap welcome-grid">
@@ -108,18 +124,11 @@ export default function HomePage() {
         <h1 id="welcome-title">hey, I’m<br/><em>Vanilla<span>.</span></em></h1>
         <p>Usually trying to get us both out in Dead by Daylight. Sometimes losing it with my duo in Marvel Rivals.</p>
         <div className="welcome-actions">
-          {status === "live" ? <StreamButton live/> : <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
-          {status === "live" ? <a className="action outline" href="#watch">Browse clips</a> : status === "offline" ? <a className="action outline" href={twitch + "/videos"}><Tv size={17}/>Twitch replays</a> : <StreamButton live={false}/>}
+          {status === "live" ? <a className="action solid" href={twitch}><Tv size={17}/>Watch live on Twitch</a> : <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
+          {status === "live" ? <a className="action outline" href="#watch">Browse clips</a> : status === "offline" ? <a className="action outline" href={twitch + "/videos"}><Tv size={17}/>Twitch replays</a> : <a className="action outline" href={twitch}><Tv size={17}/>Watch on Twitch</a>}
         </div>
       </div>
-      <figure className="mascot-print">
-        <div className="cone-art">
-          <span className="ink-swipe" aria-hidden="true"/>
-          <span className="print-spark" aria-hidden="true">✦</span>
-          <img src="/branding/blindfold-cone.webp" alt="Vanilla’s smiling soft-serve cone wearing a purple blindfold" width="388" height="540" fetchPriority="high"/>
-        </div>
-        <figcaption><Radio size={16} aria-hidden="true"/><a href={twitch} aria-live="polite">{status === "live" ? "Live on Twitch" : status === "offline" ? "Offline · Twitch" : "Twitch channel"}</a></figcaption>
-      </figure>
+      <HeroMedia key={status} status={status}/>
     </div></section>
     <WatchShelf showMoment={showMoment}/>
     <dialog ref={viewer} className={`moment-dialog ${selection?.item.art === "moon" ? "wide-player" : ""}`} aria-labelledby="moment-viewer-title" onClose={() => setSelection(null)}>
