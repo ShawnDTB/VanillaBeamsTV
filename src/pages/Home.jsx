@@ -8,10 +8,9 @@ import "./Home.css";
 const featured = moments.find((item) => item.featured);
 const platforms = ["All", ...Object.keys(profiles)];
 
-function HeroMedia({ status }) {
+function HeroMedia({ status, featuredStream, onRequest }) {
   const media = useRef(null);
   const [fits, setFits] = useState(false);
-  const [requested, setRequested] = useState(false);
   useEffect(() => {
     const container = media.current;
     const measure = () => setFits(container.getBoundingClientRect().width >= 400);
@@ -20,24 +19,34 @@ function HeroMedia({ status }) {
     observer.observe(container);
     return () => observer.disconnect();
   }, []);
-  const showPlayer = fits && (status === "live" || (status === "unknown" && requested));
+  const portrait = (
+    <img className="channel-portrait" src="/branding/vanilla-portrait.webp"
+      alt="VanillaBeamsTV channel illustration with sunglasses, a headset, and pink lettering"
+      width="680" height="680" fetchPriority="high" />
+  );
   return (
-    <figure className="hero-media" data-status={status} ref={media}>
-      {showPlayer ? (
-        <iframe className="hero-stream" title="VanillaBeamsTV live Twitch player"
-          src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=false&muted=true`}
-          allowFullScreen />
-      ) : (
-        <img className="channel-portrait" src="/branding/vanilla-portrait.webp"
-          alt="VanillaBeamsTV channel illustration with sunglasses, a headset, and pink lettering"
-          width="680" height="680" fetchPriority="high" />
-      )}
-      <figcaption>
-        <Radio size={16} aria-hidden="true"/>
-        <a href={twitch} aria-live="polite">{status === "live" ? "Live on Twitch" : status === "offline" ? "Offline · Twitch" : "Twitch channel"}</a>
-        {fits && status === "unknown" && !requested &&
-          <button type="button" onClick={() => setRequested(true)}>Load stream player</button>}
+    <figure className="hero-media" data-status={status}>
+      <figcaption className="channel-strip">
+        <span className="station-name"><Radio size={18} aria-hidden="true"/>VanillaBeamsTV</span>
+        <span className="station-status" aria-live="polite">
+          {status === "live" ? "Live now" : status === "offline" ? "Offline" : "Twitch channel"}
+        </span>
       </figcaption>
+      <div className="channel-screen" ref={media}>
+        {featuredStream && fits ? (
+          <iframe className="hero-stream" title="VanillaBeamsTV live Twitch player"
+            src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=false&muted=true`}
+            allowFullScreen />
+        ) : portrait}
+      </div>
+      <div className="channel-controls">
+        <a href={status === "offline" ? twitch + "/videos" : twitch}>
+          <Tv size={16} aria-hidden="true"/>
+          {status === "live" ? "Watch live on Twitch" : status === "offline" ? "Twitch replays" : "Open Twitch"}
+        </a>
+        {fits && status === "unknown" && !featuredStream &&
+          <button type="button" onClick={onRequest}>Load stream player</button>}
+      </div>
     </figure>
   );
 }
@@ -102,6 +111,8 @@ function WatchShelf({ showMoment }) {
 
 export default function HomePage() {
   const status = useStreamStatus();
+  const [requested, setRequested] = useState(false);
+  const featuredStream = status === "live" || (status === "unknown" && requested);
   const [origin] = useState(() => {
     const tag = new URLSearchParams(location.search).get("utm_source");
     return tag === "ig" || tag === "instagram" ? "Instagram" : "TikTok";
@@ -118,17 +129,19 @@ export default function HomePage() {
     if (selection && !viewer.current.open) viewer.current.showModal();
   }, [selection]);
   const featurePlatform = featured.links[origin] ? origin : Object.keys(featured.links)[0];
+  const media = <HeroMedia status={status} featuredStream={featuredStream} onRequest={() => setRequested(true)}/>;
   return <main className="creator-home">
-    <section className="welcome" aria-labelledby="welcome-title"><div className="creator-wrap welcome-grid">
+    <section className="welcome" aria-labelledby="welcome-title"><div className={`creator-wrap welcome-grid${featuredStream ? " stream-first" : ""}`}>
+      {featuredStream && media}
       <div className="welcome-copy">
         <h1 id="welcome-title">hey, I’m<br/><em>Vanilla<span>.</span></em></h1>
         <p>Usually trying to get us both out in Dead by Daylight. Sometimes losing it with my duo in Marvel Rivals.</p>
         <div className="welcome-actions">
-          {status === "live" ? <a className="action solid" href={twitch}><Tv size={17}/>Watch live on Twitch</a> : <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
-          {status === "live" ? <a className="action outline" href="#watch">Browse clips</a> : status === "offline" ? <a className="action outline" href={twitch + "/videos"}><Tv size={17}/>Twitch replays</a> : <a className="action outline" href={twitch}><Tv size={17}/>Watch on Twitch</a>}
+          {featuredStream ? <a className="action outline" href="#watch">Browse clips</a> :
+            <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
         </div>
       </div>
-      <HeroMedia key={status} status={status}/>
+      {!featuredStream && media}
     </div></section>
     <WatchShelf showMoment={showMoment}/>
     <dialog ref={viewer} className={`moment-dialog ${selection?.item.art === "moon" ? "wide-player" : ""}`} aria-labelledby="moment-viewer-title" onClose={() => setSelection(null)}>
