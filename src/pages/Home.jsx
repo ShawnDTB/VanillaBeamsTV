@@ -130,7 +130,7 @@ export default function HomePage() {
       </>}
     </dialog>
     <section className="community" id="community" aria-labelledby="community-title"><div className="creator-wrap community-grid">
-      <div className="community-intro"><div className="community-signature"><img src="/branding/rudolph-butterfly.webp" width="80" height="74" loading="lazy" alt="Vanilla’s sleepy Rudolph butterfly event emote"/><h2 id="community-title">After stream<span>.</span></h2></div><p>Hang out in Discord between streams. Back in Twitch chat, Kiki’s Mana is our channel points currency.</p><a className="action solid" href={discord}><MessageCircle size={17}/>Join the Discord</a></div>
+      <div className="community-intro"><div className="community-signature"><img src="/branding/rudolph-butterfly.webp" width="80" height="74" loading="lazy" alt="Vanilla’s sleepy Rudolph butterfly event emote"/><h2 id="community-title">After stream<span>.</span></h2></div><p>Hang out in Discord between streams. Swing by Twitch chat to earn Vanilla Extract, our channel points.</p><a className="action solid" href={discord}><MessageCircle size={17}/>Join the Discord</a></div>
       <div className="smp"><h3>Play on the Minecraft SMP</h3><p>Java &amp; Bedrock crossplay</p><code>play.vanillabeams.tv</code><p>Bedrock port 19132</p>
         <div className="smp-links"><Link to="/player-guide">Player guide</Link><Link to="/perks">Rank perks</Link><a href="https://vanillabeams.tv/map">World map</a></div>
       </div>

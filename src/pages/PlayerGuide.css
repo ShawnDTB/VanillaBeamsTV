@@ -9,7 +9,7 @@
   display: inline-flex;
   padding: 7px 10px;
   border-radius: 999px;
-  background: #f1eaf4;
+  background: #ffeef4;
   border: 1px solid var(--rule);
   color: var(--soft-ink);
   font-size: 0.86rem;
@@ -34,7 +34,7 @@
 .vg-start-card {
   padding: 20px;
   border-radius: 4px;
-  background: #f1eaf4;
+  background: #ffeef4;
   border: 1px solid var(--rule);
 }
 
@@ -87,7 +87,7 @@
   align-items: start;
   padding: 20px;
   border-radius: 4px;
-  background: #f1eaf4;
+  background: #ffeef4;
   border: 1px solid var(--rule);
 }
 
@@ -116,7 +116,7 @@
   width: 100%;
   padding: 14px 16px;
   border-radius: 4px;
-  background: #f1eaf4;
+  background: #ffeef4;
   border: 1px solid var(--rule);
 }
 

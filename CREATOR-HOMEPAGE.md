@@ -4,7 +4,7 @@ Build VanillaBeamsTV around two things a visitor can do immediately: watch Vanil
 
 ## Visual direction
 
-Use Vanilla's blindfolded soft-serve cone as the homepage illustration, with its purple blindfold echoed in a flat ink stripe. Her sleepy Rudolph butterfly belongs beside the Discord invitation. Keep either emote recognizable at chat size. Use lavender, vanilla cream, berry ink and small touches of pink. Give posts and server instructions space and clear type. Use solid surfaces and rules throughout the site.
+Use Vanilla's blindfolded soft-serve cone as the homepage illustration, with its purple blindfold echoed in a flat ink stripe. Her sleepy Rudolph butterfly belongs beside the Discord invitation. Use each event emote once on the homepage. Keep the header as a wordmark and use the regular channel favicon. Lead with blush pink, use raspberry for accents, and leave breathing room in warm white. VanillaBeamsTV’s Twitch channel points are called **Vanilla Extract**. Give posts and server instructions space and clear type. Use solid surfaces and rules throughout the site.
 
 ## Updating the picks
 
