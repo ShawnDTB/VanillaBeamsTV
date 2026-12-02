@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Tv } from "lucide-react";
 import { twitch } from "./creatorContent";
 import HomePage from "./pages/Home";
@@ -16,6 +16,7 @@ function SiteHeader() {
         </Link>
         <nav aria-label="Main navigation">
           <Link to="/#watch">Watch</Link>
+          <NavLink to="/player-guide">Minecraft</NavLink>
           <Link to="/#community">Community</Link>
           <a className="mast-twitch" href={twitch}><Tv size={16} /> Twitch</a>
         </nav>
@@ -26,9 +27,18 @@ function SiteHeader() {
 
 export default function App() {
   const { pathname, hash, key } = useLocation();
+  const lastPath = useRef(pathname);
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    const heading = document.querySelector("main h1");
+    document.title = pathname === "/" ? "VanillaBeamsTV | Streams & clips" : `${heading?.textContent ?? "Minecraft"} | VanillaBeamsTV`;
+    const target = hash ? document.getElementById(hash.slice(1)) : heading;
+    if (target && (hash || lastPath.current !== pathname)) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+    if (hash) target?.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
+    lastPath.current = pathname;
   }, [pathname, hash, key]);
   return (
     <div className="site-shell">
