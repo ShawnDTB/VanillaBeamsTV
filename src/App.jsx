@@ -1,66 +1,47 @@
+import { useEffect } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { Tv } from "lucide-react";
+import { twitch } from "./creatorContent";
+import HomePage from "./pages/Home";
+import PerksPage from "./pages/Perks";
+import PlayerGuidePage from "./pages/PlayerGuide";
 import "./App.css";
-import { Heart, Play } from "lucide-react";
-import { Routes, Route, Link } from "react-router-dom";
-import HomePage from "./pages/Home.jsx";
-import PerksPage from "./pages/Perks.jsx";
-import PlayerGuidePage from "./pages/PlayerGuide.jsx";
 
 function SiteHeader() {
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Link to="/" className="brand">
-          <div className="brand-icon">
-            <Heart size={22} />
-          </div>
-
-          <div>
-            <div className="brand-title">VanillaBeamsTV</div>
-            <div className="brand-subtitle">Live • Community • Minecraft SMP</div>
-          </div>
+    <header className="creator-header">
+      <div className="mast-inner">
+        <Link className="mast-brand" to="/" aria-label="VanillaBeamsTV home">
+          <img src="/branding/Ice Cream VB.png" width="36" height="36" alt="" />
+          VanillaBeams<span>TV</span>
         </Link>
-
-        <nav className="nav">
-          <Link to="/">Home</Link>
-          <Link to="/player-guide">Player Guide</Link>
-          <Link to="/perks">Perks</Link>
-          <a href="https://vanillabeams.tv/map">Map</a>
-          <a
-            href="https://discord.gg/2DxZzVW3yj"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Discord
-          </a>
+        <nav aria-label="Main navigation">
+          <Link to="/#watch">Watch</Link>
+          <Link to="/#community">Community</Link>
+          <a className="mast-twitch" href={twitch}><Tv size={16} /> Twitch</a>
         </nav>
-
-        <a
-          className="btn btn-outline"
-          href="https://twitch.tv/vanillabeamstv"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Play size={16} />
-          Watch Live
-        </a>
       </div>
     </header>
   );
 }
 
 export default function App() {
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash, key]);
   return (
     <div className="site-shell">
-      <div className="site-bg-glow site-bg-glow-top" />
-      <div className="site-bg-glow site-bg-glow-bottom" />
-
+      <a className="skip-link" href="#site-content">Skip to content</a>
       <SiteHeader />
-
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/player-guide" element={<PlayerGuidePage />} />
-        <Route path="/perks" element={<PerksPage />} />
-      </Routes>
+      <div id="site-content" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/player-guide" element={<PlayerGuidePage />} />
+          <Route path="/perks" element={<PerksPage />} />
+        </Routes>
+      </div>
     </div>
   );
 }
