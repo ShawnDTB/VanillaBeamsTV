@@ -9,9 +9,9 @@
   display: inline-flex;
   padding: 7px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.065);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 238, 247, 0.92);
+  background: #ffeef4;
+  border: 1px solid var(--rule);
+  color: var(--soft-ink);
   font-size: 0.86rem;
   line-height: 1.2;
   white-space: nowrap;
@@ -21,7 +21,7 @@
   margin: 18px 0 0;
   font-size: 1rem;
   line-height: 1.75;
-  color: rgba(255, 230, 242, 0.7);
+  color: var(--soft-ink);
 }
 
 .vg-start-grid {
@@ -33,9 +33,9 @@
 
 .vg-start-card {
   padding: 20px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  background: #ffeef4;
+  border: 1px solid var(--rule);
 }
 
 .vg-start-card-icon {
@@ -50,7 +50,7 @@
 
 .vg-start-card-text,
 .vg-role-description {
-  color: rgba(255, 230, 242, 0.7);
+  color: var(--soft-ink);
   line-height: 1.7;
 }
 
@@ -86,9 +86,9 @@
   gap: 14px;
   align-items: start;
   padding: 20px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  background: #ffeef4;
+  border: 1px solid var(--rule);
 }
 
 .vg-claim-bonus-point {
@@ -115,19 +115,19 @@
   align-items: center;
   width: 100%;
   padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 4px;
+  background: #ffeef4;
+  border: 1px solid var(--rule);
 }
 
 .vg-claim-bonus-rank {
   font-weight: 800;
-  color: #fff;
+  color: var(--ink);
   white-space: nowrap;
 }
 
 .vg-claim-bonus-amount {
-  color: rgba(255, 234, 244, 0.78);
+  color: var(--soft-ink);
   line-height: 1.45;
 }
 
