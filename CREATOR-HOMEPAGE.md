@@ -4,7 +4,7 @@ Build VanillaBeamsTV around two things a visitor can do immediately: watch Vanil
 
 ## Visual direction
 
-Use the original illustrated channel portrait beside Vanilla’s introduction when the stream is offline. Her sleepy Rudolph butterfly appears once beside the Discord invitation. Keep the header as a wordmark and use the regular channel favicon. Lead with blush pink, use raspberry for accents, and leave breathing room in warm white. VanillaBeamsTVâ€™s Twitch channel points are called **Vanilla Extract**. Give posts and server instructions space and clear type. Use solid surfaces and rules throughout the site.
+Use the original illustrated channel portrait beside Vanillaï¿½s introduction when the stream is offline. Her sleepy Rudolph butterfly appears once beside the Discord invitation. Keep the header as a wordmark and use the blindfolded Vanilla cone as the favicon. Lead with blush pink, use raspberry for accents, and leave breathing room in warm white. VanillaBeamsTVâ€™s Twitch channel points are called **Vanilla Extract**. Give posts and server instructions space and clear type. Use solid surfaces and rules throughout the site.
 
 ## Updating the picks
 
@@ -12,4 +12,4 @@ Vanilla or a mod supplies the original post URL and desired headline. DTB edits 
 
 Supply a locally owned poster URL in `poster` when one is available. The existing cover designs also work without an image or a third-party player. The photo format uses a camera icon and a direct post link. YouTube entries may link to an earlier installment with `previous`.
 
-Live status uses a cached public uptime lookup. A recognized live duration promotes the stream, a confirmed offline response offers the feature and replays, and a blocked or unavailable lookup leaves the feature and a neutral Twitch action. The live player appears inline wherever its container meets Twitch’s 400 × 300 minimum. Visitors start playback themselves. If status is unknown they can load the player or open Twitch directly. Narrow screens keep the portrait and direct Twitch action. The Minecraft menu item opens the player guide.
+Live status uses a cached public uptime lookup. A recognized live duration promotes the stream, a confirmed offline response offers the feature and replays, and a blocked or unavailable lookup leaves the feature and a neutral Twitch action. The live player appears inline wherever its container meets Twitchï¿½s 400 ï¿½ 300 minimum. Visitors start playback themselves. If status is unknown they can load the player or open Twitch directly. Narrow screens keep the portrait and direct Twitch action. The Minecraft menu item opens the player guide.
