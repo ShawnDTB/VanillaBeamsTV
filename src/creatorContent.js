@@ -7,7 +7,7 @@ export const profiles = {
 };
 
 // One entry per moment. Add verified cross-posts to its links.
-// The featured pick always appears once, even when a visitor filters by platform.
+// The first three social picks appear up front. The featured pick also powers the offline button.
 export const moments = [
   {
     id: "solo-queue", featured: true, buttonLabel: "Solo queue at 4 am", game: "Dead by Daylight", format: "Clip",
@@ -44,5 +44,26 @@ export const moments = [
     title: "dude took the scenic route going around me", art: "route",
     poster: "https://i.ytimg.com/vi/EP9fV1Arobw/hqdefault.jpg",
     links: { YouTube: "https://www.youtube.com/shorts/EP9fV1Arobw" },
+  },
+  {
+    id: "twins-chat", game: "Dead by Daylight", format: "Clip",
+    title: "laughing about it in the Twins player’s chat", art: "twins",
+    links: { TikTok: "https://www.tiktok.com/@vanillabeamstv/video/7712506669749505311" },
+  },
+  {
+    id: "rivals-duo", game: "Marvel Rivals", format: "Clip",
+    title: "Cloak & Dagger meets Invisible Woman", art: "duo",
+    links: { TikTok: "https://www.tiktok.com/@vanillabeamstv/video/7712194818155351326" },
+  },
+  {
+    id: "two-v-eight", game: "Dead by Daylight", format: "Reel",
+    title: "two killers, eight survivors", art: "two",
+    links: { Instagram: "https://www.instagram.com/vanillabeamstv/reel/DgNhRj8xA_T/" },
+  },
+  {
+    id: "still-alive", game: "Dead by Daylight", format: "Short",
+    title: "not dead yet", art: "alive",
+    poster: "https://i.ytimg.com/vi/2ucoPYNlFDM/hqdefault.jpg",
+    links: { YouTube: "https://www.youtube.com/shorts/2ucoPYNlFDM" },
   },
 ];

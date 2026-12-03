@@ -6,7 +6,7 @@ import { useStreamStatus } from "../useStreamStatus";
 import "./Home.css";
 
 const featured = moments.find((item) => item.featured);
-const platforms = ["All", ...Object.keys(profiles)];
+
 
 function HeroMedia({ status, featuredStream, onRequest }) {
   const media = useRef(null);
@@ -35,8 +35,8 @@ function HeroMedia({ status, featuredStream, onRequest }) {
       <div className="channel-screen" ref={media}>
         {featuredStream && fits ? (
           <iframe className="hero-stream" title="VanillaBeamsTV live Twitch player"
-            src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=false&muted=true`}
-            allowFullScreen />
+            src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=${status === "live"}&muted=true`}
+            allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
         ) : portrait}
       </div>
       <div className="channel-controls">
@@ -57,8 +57,9 @@ function Cover({ item }) {
     clock: <div className="clock-digits">4:00 <small>AM</small></div>,
     cards: <div className="card-pair"><i>♦</i><i>♥</i></div>,
     moon: <MoonStar size={64}/>, beams: <span className="beam-type">nice beams.</span>,
-    photo: <div className="generator"><Zap size={48}/><span>2v8</span></div>,
-    route: <Route size={65}/>,
+    photo: <Zap size={46}/>, two: <strong>2v8</strong>,
+    twins: <MessageCircle size={46}/>, duo: <Sparkles size={46}/>,
+    route: <Route size={65}/>, alive: <Heart size={54}/>,
   };
   return <div className={`moment-cover cover-${item.art}`} aria-hidden="true">
     {shapes[item.art]}
@@ -78,36 +79,78 @@ function embedUrl(href, platform) {
   return `https://www.instagram.com/${type}/${id}/embed/`;
 }
 
-function WatchShelf({ showMoment }) {
-  const [platform, setPlatform] = useState("All");
+function Moment({ item, showMoment, origin }) {
+  const primary = item.links[origin] ? origin : Object.keys(item.links)[0];
+  return <article className="moment">
+    <a className="moment-preview" href={item.links[primary]}
+      onClick={event => showMoment(event, item, primary)}>
+      <Cover item={item}/>
+      <div>
+        <p className="moment-meta">{item.game} · {item.format}</p>
+        <h3>{item.title}</h3>
+      </div>
+    </a>
+    <div className="moment-links">
+      {Object.entries(item.links).map(([name, href]) =>
+        <a key={name} href={href} aria-label={`${item.format === "Photo" ? "See" : "Watch"} on ${name} — ${item.title}`}>
+          {item.format === "Photo" ? "See on " : "Watch on "}{name}
+        </a>)}
+      {item.previous && <a href={item.previous}>Start with part 1</a>}
+    </div>
+  </article>;
+}
+
+const socialPicks = moments.filter(item => item.links.TikTok || item.links.Instagram);
+const youtubePicks = moments.filter(item => item.links.YouTube && !socialPicks.includes(item));
+
+function WatchShelf({ showMoment, origin }) {
   const [expanded, setExpanded] = useState(false);
-  const matching = moments.filter((item) => platform === "All" || item.links[platform]);
-  const visible = expanded || platform !== "All" ? matching : matching.slice(0, 3);
-  return <section className="watch-shelf" id="watch" aria-labelledby="watch-title">
-    <div className="creator-wrap">
-      <div className="shelf-top"><h2 id="watch-title">From the stream<span>.</span></h2>
-        <div className="filters" role="group" aria-label="Filter posts by platform">
-          {platforms.map((name) => <button key={name} type="button" aria-pressed={name === platform} onClick={() => setPlatform(name)}>{name}</button>)}
+  const renderMoment = item => <Moment key={item.id} item={item} origin={origin} showMoment={showMoment}/>;
+  return <div className="watch-shelf creator-wrap" id="watch">
+    <section aria-labelledby="social-title">
+      <div className="shelf-top">
+        <h2 id="social-title">TikTok &amp; Instagram<img src="/branding/Pookie VB.png" alt="" width="52" height="52" loading="lazy"/></h2>
+        <div className="shelf-links">
+          <a href={profiles.TikTok}>More on TikTok</a>
+          <a href={profiles.Instagram}>More on Instagram</a>
         </div>
       </div>
-      <div className="moment-grid">
-        {visible.map((item) => {
-          const primary = platform === "All" ? Object.keys(item.links)[0] : platform;
-          return <article key={item.id} className="moment">
-            <a href={item.links[primary]} onClick={(event) => showMoment(event, item, primary)} aria-label={`${item.title} on ${primary}`}><Cover item={item}/></a>
-            <p className="moment-meta">{item.game} <span> / </span> {item.format}</p>
-            <h3><a href={item.links[primary]} onClick={(event) => showMoment(event, item, primary)}>{item.title}</a></h3>
-            <div className="moment-links">{Object.entries(item.links).map(([name, href]) =>
-              <a key={name} href={href}>{item.format === "Photo" ? "See post on " : "Watch on "}{name}</a>)}
-              {item.previous && <a href={item.previous}>Start with part 1</a>}
-            </div>
-          </article>;
-        })}
+      <div className="moment-grid">{socialPicks.slice(0, 3).map(renderMoment)}</div>
+      {socialPicks.length > 3 && <>
+        <button className="more-posts" type="button" aria-expanded={expanded} aria-controls="more-social"
+          onClick={() => setExpanded(!expanded)}>{expanded ? "Show fewer posts" : "More clips & posts"}</button>
+        <div className="extra-posts" id="more-social" hidden={!expanded}>
+          {expanded && socialPicks.slice(3).map(renderMoment)}
+        </div>
+      </>}
+    </section>
+
+    <section id="clips" className="clip-strip" aria-labelledby="clips-title">
+      <img src="/branding/blindfold-cone.webp" width="86" height="86" alt="" loading="lazy"/>
+      <div>
+        <h2 id="clips-title">Twitch clips</h2>
+        <p>Chat, who clipped that?</p>
       </div>
-      {platform === "All" && matching.length > 3 && <button className="more-posts" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Show fewer posts" : "More from Vanilla"}</button>}
-    </div>
-  </section>;
+      <div className="shelf-links">
+        <a href={twitch + "/clips?filter=clips&range=7d"}>This week’s clips</a>
+        <a href={twitch + "/clips?filter=clips&range=all"}>Top clips</a>
+        <a href={twitch + "/videos?filter=archives&sort=time"}>Stream replays</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="youtube-title">
+      <div className="shelf-top">
+        <h2 id="youtube-title">YouTube</h2>
+        <div className="shelf-links"><a href={profiles.YouTube}>Visit the channel</a></div>
+      </div>
+      <div className="youtube-grid">
+        <div className="long-plays">{youtubePicks.filter(item => item.format !== "Short").map(renderMoment)}</div>
+        <div className="short-plays">{youtubePicks.filter(item => item.format === "Short").map(renderMoment)}</div>
+      </div>
+    </section>
+  </div>;
 }
+
 
 export default function HomePage() {
   const status = useStreamStatus();
@@ -132,17 +175,18 @@ export default function HomePage() {
   return <main className="creator-home">
     <section className="welcome" aria-labelledby="welcome-title"><div className="creator-wrap welcome-grid">
       <div className="welcome-copy">
-        <h1 id="welcome-title">hey, I’m<br/><em>Vanilla<span>.</span></em></h1>
+        <h1 id="welcome-title">Hey, I'm <br/><em>Vanilla</em></h1>
         <p>Usually trying to get us both out in Dead by Daylight. Sometimes losing it with my duo in Marvel Rivals.</p>
         <div className="welcome-actions">
-          {featuredStream ? <a className="action outline" href="#watch">Browse clips</a> :
+          {featuredStream ? <a className="action outline" href="#clips">Browse clips</a> :
             <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
         </div>
       </div>
       <HeroMedia status={status} featuredStream={featuredStream} onRequest={() => setRequested(true)}/>
     </div></section>
-    <WatchShelf showMoment={showMoment}/>
-    <dialog ref={viewer} className={`moment-dialog ${selection?.item.art === "moon" ? "wide-player" : ""}`} aria-labelledby="moment-viewer-title" onClose={() => setSelection(null)}>
+    <WatchShelf showMoment={showMoment} origin={origin}/>
+    <dialog ref={viewer} className={`moment-dialog ${selection?.platform === "YouTube" && selection.item.format !== "Short" ? "wide-player" : ""}`} aria-labelledby="moment-viewer-title"
+      onClose={event => { if (!event.currentTarget.open) setSelection(null); }}>
       {selection && <>
         <div className="stream-dialog-head"><h2 id="moment-viewer-title">{selection.item.title}</h2><button autoFocus aria-label="Close post" onClick={() => viewer.current.close()}><X/></button></div>
         <div className="originals">{Object.entries(selection.item.links).map(([name, href]) => <a key={name} href={href}>Open on {name}</a>)}</div>
