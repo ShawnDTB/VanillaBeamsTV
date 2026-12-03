@@ -8,21 +8,11 @@ import "./Home.css";
 const featured = moments.find((item) => item.featured);
 
 
-function HeroMedia({ status, featuredStream, onRequest }) {
-  const media = useRef(null);
-  const [fits, setFits] = useState(false);
-  useEffect(() => {
-    const container = media.current;
-    const measure = () => setFits(container.getBoundingClientRect().width >= 400);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
+function HeroMedia({ fits, media, player, status, direct, onRetry, attempt }) {
+  const showPortrait = !fits || status === "offline";
   const portrait = (
     <img className="channel-portrait" src="/branding/vanilla-portrait.webp"
-      alt="VanillaBeamsTV channel illustration with sunglasses, a headset, and pink lettering"
-      width="680" height="680" fetchPriority="high" />
+      alt="" width="680" height="680" fetchPriority="high" />
   );
   return (
     <figure className="hero-media" data-status={status}>
@@ -33,23 +23,25 @@ function HeroMedia({ status, featuredStream, onRequest }) {
         </span>
       </figcaption>
       <div className="channel-screen" ref={media}>
-        {featuredStream && fits ? (
-          <iframe className="hero-stream" title="VanillaBeamsTV live Twitch player"
-            src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=${status === "live"}&muted=true`}
+        <div id="vanilla-player" className="hero-stream" ref={player} hidden={showPortrait || direct}/>
+        {fits && direct && (
+          <iframe key={attempt} className="hero-stream" title="VanillaBeamsTV live Twitch player"
+            src={`https://player.twitch.tv/?channel=vanillabeamstv&parent=${encodeURIComponent(location.hostname)}&autoplay=true&muted=true`}
             allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-        ) : portrait}
+        )}
+        {showPortrait && (fits ?
+          <button className="portrait-link" type="button" onClick={onRetry}>{portrait}<span>Load Twitch player</span></button> :
+          <a className="portrait-link" href={twitch}>{portrait}<span>Watch on Twitch</span></a>)}
       </div>
       <div className="channel-controls">
-        <a href={status === "offline" ? twitch + "/videos" : twitch}>
-          <Tv size={16} aria-hidden="true"/>
-          {status === "live" ? "Watch live on Twitch" : status === "offline" ? "Twitch replays" : "Open Twitch"}
-        </a>
-        {fits && status === "unknown" && !featuredStream &&
-          <button type="button" onClick={onRequest}>Load stream player</button>}
+        <a href={twitch}><Tv size={16} aria-hidden="true"/>{status === "live" ? "Watch live on Twitch" : "Open Twitch"}</a>
+        {fits && !showPortrait && <button type="button" onClick={onRetry}>Reload player</button>}
+        <a href={twitch + "/videos"}>Twitch replays</a>
       </div>
     </figure>
   );
 }
+
 
 function Cover({ item }) {
   const [failed, setFailed] = useState(false);
@@ -153,9 +145,21 @@ function WatchShelf({ showMoment, origin }) {
 
 
 export default function HomePage() {
-  const status = useStreamStatus();
-  const [requested, setRequested] = useState(false);
-  const featuredStream = status === "live" || (status === "unknown" && requested);
+  const media = useRef(null);
+  const player = useRef(null);
+  const [fits, setFits] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const container = media.current;
+    const measure = () => setFits(container.getBoundingClientRect().width >= 400);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+  const status = useStreamStatus(player, fits && attempt === 0);
+  const direct = attempt > 0 || status === "fallback";
+  const featuredStream = status === "live";
   const [origin] = useState(() => {
     const tag = new URLSearchParams(location.search).get("utm_source");
     return tag === "ig" || tag === "instagram" ? "Instagram" : "TikTok";
@@ -182,7 +186,7 @@ export default function HomePage() {
             <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
         </div>
       </div>
-      <HeroMedia status={status} featuredStream={featuredStream} onRequest={() => setRequested(true)}/>
+      <HeroMedia fits={fits} media={media} player={player} status={status} direct={direct} attempt={attempt} onRetry={() => setAttempt(value => value + 1)}/>
     </div></section>
     <WatchShelf showMoment={showMoment} origin={origin}/>
     <dialog ref={viewer} className={`moment-dialog ${selection?.platform === "YouTube" && selection.item.format !== "Short" ? "wide-player" : ""}`} aria-labelledby="moment-viewer-title"
