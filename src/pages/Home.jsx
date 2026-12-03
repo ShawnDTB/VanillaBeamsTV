@@ -129,10 +129,8 @@ export default function HomePage() {
     if (selection && !viewer.current.open) viewer.current.showModal();
   }, [selection]);
   const featurePlatform = featured.links[origin] ? origin : Object.keys(featured.links)[0];
-  const media = <HeroMedia status={status} featuredStream={featuredStream} onRequest={() => setRequested(true)}/>;
   return <main className="creator-home">
-    <section className="welcome" aria-labelledby="welcome-title"><div className={`creator-wrap welcome-grid${featuredStream ? " stream-first" : ""}`}>
-      {featuredStream && media}
+    <section className="welcome" aria-labelledby="welcome-title"><div className="creator-wrap welcome-grid">
       <div className="welcome-copy">
         <h1 id="welcome-title">hey, I’m<br/><em>Vanilla<span>.</span></em></h1>
         <p>Usually trying to get us both out in Dead by Daylight. Sometimes losing it with my duo in Marvel Rivals.</p>
@@ -141,7 +139,7 @@ export default function HomePage() {
             <a className="action solid" href={featured.links[featurePlatform]} onClick={(event) => showMoment(event, featured, featurePlatform)}><Play size={16} fill="currentColor"/>{featured.buttonLabel ?? featured.title}</a>}
         </div>
       </div>
-      {!featuredStream && media}
+      <HeroMedia status={status} featuredStream={featuredStream} onRequest={() => setRequested(true)}/>
     </div></section>
     <WatchShelf showMoment={showMoment}/>
     <dialog ref={viewer} className={`moment-dialog ${selection?.item.art === "moon" ? "wide-player" : ""}`} aria-labelledby="moment-viewer-title" onClose={() => setSelection(null)}>

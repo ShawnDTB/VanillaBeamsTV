@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { discord } from "../creatorContent";
 import {
   BookOpen,
   Home,
@@ -13,7 +16,8 @@ import {
   Link as LinkIcon,
   Compass,
   Hammer,
-  AlertTriangle,
+  ChevronDown,
+  Copy,
   Check,
   Shovel,
 } from "lucide-react";
@@ -23,9 +27,9 @@ import "./PlayerGuide.css";
 const starterSteps = [
   {
     icon: Gamepad2,
-    title: "Join the SMP",
-    text: "Join with play.vanillabeams.tv. Bedrock players can also join through crossplay.",
-    commands: [],
+    title: "Find spawn",
+    text: "Use spawn as a meeting spot or head back there when you lose your bearings.",
+    commands: ["/spawn"],
   },
   {
     icon: LinkIcon,
@@ -59,7 +63,7 @@ const starterSteps = [
   {
     icon: Mic,
     title: "Use voice and Discord",
-    text: "Simple Voice Chat and Discord make meaningful community interactions easier.",
+    text: "Meet up in voice chat or find the community Discord from in-game chat.",
     commands: ["/voicechat", "/discord"],
   },
 ];
@@ -218,223 +222,102 @@ function MiniCommandList({ commands }) {
 
 function RoleCard({ role }) {
   const Icon = role.icon;
-
   return (
-    <div className="guide-block perk-tier-card vg-role-card">
-      <div className="perk-tier-top">
-        <div className="perk-tier-icon">
-          <Icon size={20} />
-        </div>
-
-        <div className="perk-tier-heading">
-          <div className="perk-tier-name">{role.name}</div>
-          <div className="perk-tier-subtitle">{role.label}</div>
-        </div>
+    <details className="vg-role">
+      <summary>
+        <Icon size={21} aria-hidden="true" />
+        <span><strong>{role.name}</strong><small>{role.label}</small></span>
+        <ChevronDown className="vg-chevron" size={18} aria-hidden="true" />
+      </summary>
+      <div className="vg-role-body">
+        <p>{role.description}</p>
+        <ul>{role.notes.map(note => <li key={note}>{note}</li>)}</ul>
+        {role.commands && <MiniCommandList commands={role.commands} />}
       </div>
-
-      <p className="vg-role-description">{role.description}</p>
-
-      <div className="perk-list perk-list-tight">
-        {role.notes.map((note) => (
-          <div key={note} className="perk-list-item">
-            <Check size={15} />
-            <span>{note}</span>
-          </div>
-        ))}
-      </div>
-
-      {role.commands ? <MiniCommandList commands={role.commands} /> : null}
-    </div>
+    </details>
   );
+}
+
+const serverAddress = "play.vanillabeams.tv";
+
+function ServerAddress() {
+  const [feedback, setFeedback] = useState("");
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(serverAddress);
+      setFeedback("Address copied");
+    } catch {
+      setFeedback("Select the address above to copy it manually.");
+    }
+  }
+
+  return <div className="vg-server">
+    <h2><Gamepad2 size={19} aria-hidden="true" /> Join the server</h2>
+    <div className="vg-server-body">
+      <code>{serverAddress}</code>
+      <p>Java &amp; Bedrock · Bedrock port <strong>19132</strong></p>
+      <button className="btn btn-primary" onClick={copyAddress}>
+        {feedback === "Address copied" ? <Check size={16} /> : <Copy size={16} />} Copy address
+      </button>
+      <span className="vg-feedback" role="status">{feedback}</span>
+    </div>
+  </div>;
 }
 
 export default function PlayerGuidePage() {
   return (
-    <main className="page-main">
-      <div className="page-content">
-        <section className="perks-page">
-          <section className="perks-hero-section">
-            <div className="guide-block perks-hero-card">
-              <div className="section-label">Player Guide</div>
-              <h1>VanillaBeamsTV Player Guide</h1>
-              <p>
-                New to the SMP? This page explains the main commands, how ranks
-                work, how to protect your builds, and what each role can do.
-              </p>
-
-              <div className="hero-actions centered-actions">
-                <a
-                  className="btn btn-primary"
-                  href="https://discord.gg/2DxZzVW3yj"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageSquareText size={16} />
-                  Join Discord
-                </a>
-
-                <a
-                  className="btn btn-secondary"
-                  href="https://vanillabeams.tv/map"
-                >
-                  <MapPinned size={16} />
-                  Open Map
-                </a>
-              </div>
+    <main className="vg-guide">
+      <header className="vg-hero"><div className="vg-wrap vg-hero-grid">
+        <div>
+          <h1>Vanilla’s <em>Minecraft SMP.</em></h1>
+          <p>Grab a spot, build a base, and bring a friend. Here’s how to get settled on Vanilla’s survival server.</p>
+          <div className="vg-links">
+            <a href="https://vanillabeams.tv/map"><MapPinned size={17} /> World map</a>
+            <a href={discord}><MessageSquareText size={17} /> Join Discord</a>
+          </div>
+        </div>
+        <ServerAddress />
+      </div></header>
+      <div className="vg-wrap">
+        <nav aria-label="Player guide sections" className="vg-index">
+          <Link to="#start">Quick start</Link><Link to="#claims">Land claims</Link>
+          <Link to="#ranks">Ranks</Link><Link to="#staff">Community roles</Link>
+        </nav>
+        <section className="vg-section" aria-labelledby="start">
+          <h2 id="start">Your first session</h2>
+          <div className="vg-start-grid">
+            {starterSteps.map(step => <article className="vg-step" key={step.title}>
+              <h3><step.icon size={19} aria-hidden="true" />{step.title}</h3>
+              <p>{step.text}</p><MiniCommandList commands={step.commands} />
+            </article>)}
+          </div>
+        </section>
+        <section className="vg-section" aria-labelledby="claims">
+          <h2 id="claims">Protect your builds</h2>
+          <div className="vg-claim-layout">
+            <div className="vg-claim-instructions">
+              <h3><Shovel size={19} />Mark your corners</h3>
+              <p>Hold a golden shovel and select two opposite corners around your build. Check your claims with <code>/claimslist</code>. To give up the claim you’re standing in, use <code>/abandonclaim</code>.</p>
+              <h3><Users size={19} />Let friends in</h3>
+              <p>Give a friend build access with <code>/trust &lt;player&gt;</code>, or give them a narrower permission for containers or doors.</p>
+              <MiniCommandList commands={["/containertrust <player>", "/accesstrust <player>", "/untrust <player>", "/trustlist"]} />
             </div>
-          </section>
-
-          <section className="perks-linking-section">
-            <div className="guide-block info-card">
-              <div className="section-label">Quick Start</div>
-              <h2>What to do first</h2>
-
-              <div className="vg-start-grid">
-                {starterSteps.map((step) => {
-                  const Icon = step.icon;
-
-                  return (
-                    <div key={step.title} className="vg-start-card">
-                      <div className="benefit-icon vg-start-card-icon">
-                        <Icon size={18} />
-                      </div>
-
-                      <strong className="vg-start-card-title">
-                        {step.title}
-                      </strong>
-
-                      <p className="vg-start-card-text">{step.text}</p>
-
-                      <MiniCommandList commands={step.commands} />
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="vg-allowance"><h3>Claim blocks by rank</h3>
+              <dl>{claimBlockBonuses.map(({ rank, amount }) => <div key={rank}><dt>{rank}</dt><dd>{amount}</dd></div>)}</dl>
+              <p>You also earn blocks by playing.</p>
             </div>
-          </section>
-
-          <section className="perks-tiers-section">
-            <div className="vg-supporter-grid">
-              {supporterGuides.map((role) => (
-                <RoleCard key={role.name} role={role} />
-              ))}
-            </div>
-          </section>
-
-          <section className="perks-linking-section">
-            <div className="guide-block info-card vg-claim-guide-card">
-              <div className="section-label">Claiming Land</div>
-              <h2>Protect your builds</h2>
-
-              <p className="vg-section-copy">
-                The server uses GriefPrevention claim blocks to protect bases,
-                farms, storage, and community builds. To create or resize a
-                claim, use a golden shovel and right-click the corners of the
-                area you want to protect.
-              </p>
-
-              <div className="vg-claim-grid">
-                <div className="vg-claim-point">
-                  <div className="benefit-icon">
-                    <Shovel size={18} />
-                  </div>
-
-                  <div className="benefit-copy">
-                    <strong>Basic claiming</strong>
-                    <p>
-                      Hold a golden shovel, right-click one corner of your build,
-                      then right-click the opposite corner to create or resize a
-                      claim.
-                    </p>
-
-                    <MiniCommandList
-                      commands={[
-                        "Golden shovel",
-                        "/claimslist",
-                        "/abandonclaim",
-                      ]}
-                    />
-                  </div>
-                </div>
-
-                <div className="vg-claim-point">
-                  <div className="benefit-icon">
-                    <Users size={18} />
-                  </div>
-
-                  <div className="benefit-copy">
-                    <strong>Trusting friends</strong>
-                    <p>
-                      Trust lets friends build, access containers, or interact
-                      with your claim depending on the trust level.
-                    </p>
-
-                    <MiniCommandList
-                      commands={[
-                        "/trust <player>",
-                        "/containertrust <player>",
-                        "/accesstrust <player>",
-                        "/untrust <player>",
-                        "/trustlist",
-                      ]}
-                    />
-                  </div>
-                </div>
-
-                <div className="vg-claim-point vg-claim-bonus-point">
-                  <div className="benefit-icon">
-                    <MapPinned size={18} />
-                  </div>
-
-                  <div className="benefit-copy vg-claim-bonus-copy">
-                    <strong>Claim block bonuses</strong>
-
-                    <div className="vg-claim-bonus-table">
-                      {claimBlockBonuses.map((item) => (
-                        <div key={item.rank} className="vg-claim-bonus-row">
-                          <span className="vg-claim-bonus-rank">
-                            {item.rank}
-                          </span>
-                          <span className="vg-claim-bonus-amount">
-                            {item.amount}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="perks-linking-section">
-            <div className="vg-community-grid">
-              {communityRoles.map((role) => (
-                <RoleCard key={role.name} role={role} />
-              ))}
-            </div>
-          </section>
-
-          <section className="perks-linking-section">
-            <div className="guide-block info-card">
-              <div className="section-label">Important</div>
-              <h2>What ranks do not give</h2>
-
-              <p className="vg-section-copy">
-                Supporter ranks are meant to reward support without selling
-                power. These rules help keep the SMP fair and fun for everyone.
-              </p>
-
-              <div className="perk-list vg-important-list">
-                {importantRules.map((rule) => (
-                  <div key={rule} className="perk-list-item">
-                    <AlertTriangle size={15} />
-                    <span>{rule}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          </div>
+        </section>
+        <section className="vg-section" aria-labelledby="ranks">
+          <div className="vg-section-head"><h2 id="ranks">Player ranks</h2><Link to="/perks">Compare all perks</Link></div>
+          <div className="vg-roles">{supporterGuides.map(role => <RoleCard key={role.name} role={role} />)}</div>
+        </section>
+        <section className="vg-section" aria-labelledby="staff">
+          <h2 id="staff">Community roles</h2>
+          <div className="vg-roles">{communityRoles.map(role => <RoleCard key={role.name} role={role} />)}</div>
+          <details className="vg-rules"><summary>Fair play &amp; account linking</summary>
+            <ul>{importantRules.map(rule => <li key={rule}>{rule}</li>)}</ul>
+          </details>
         </section>
       </div>
     </main>
